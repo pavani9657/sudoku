@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sudoku Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(9, 40px);
+            gap: 2px;
+        }
+
+        .cell {
+            width: 38px;
+            height: 38px;
+            text-align: center;
+            font-size: 18px;
+            border: 1px solid #555;
+        }
+
+        input[disabled] {
+            background-color: #eee;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Sudoku Game</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <div class="grid">
+        {% for type, cell in cells %}
+            {% if type == 'input' %}
+                {{ cell }}
+            {% else %}
+                <input type="text" value="{{ cell }}" disabled class="cell">
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <br>
+    <button type="submit">Submit</button>
+</form>
+
+</body>
+</html>
